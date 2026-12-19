@@ -30,20 +30,24 @@ import math
 import socket
 import time
 import uuid
+import os
 from copy import deepcopy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
+from dotenv import load_dotenv
 
 
 # ---------------------------------------------------------------------------
 # Mistral cloud configuration
 # ---------------------------------------------------------------------------
-# Paste your Mistral API key between the quotes. Keep this file private and
-# never commit it to a public repository while the key is filled in.
-MISTRAL_API_KEY = ""
+load_dotenv()
+MISTRAL_API_KEY = os.getenv("API_KEY")
+if not MISTRAL_API_KEY:
+    MISTRAL_API_KEY = ""
+
 
 # Change this to any model ID enabled for your Mistral API account.
 MISTRAL_MODEL = "mistral-small-latest"

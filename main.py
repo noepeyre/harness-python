@@ -183,6 +183,19 @@ def command(text): #manages "/" commands
                 print("ERROR",status)
         else:
             print("Message with id",index,"not found.")
+    elif text[0] == "btw":
+        if len(text) < 2:
+            print("No message specified.")
+            return
+        body = {
+            "model": currentmodel,
+            "input": text[1],
+            "system_prompt": "answer without markdown, in the user's language",
+            "store": False
+        }
+        if previous_response_id is not None: #store previous_response_id
+            body["previous_response_id"] = previous_response_id
+        status, data = chat(body)
 
     elif text == ["help"]: #prints help message
         print("_"*window.columns)
@@ -191,13 +204,15 @@ def command(text): #manages "/" commands
         print("/load [model_key] [optional_model_key]: choose what model to load")
         print("/unload [model_key] [optional_model_key]: choose what model to unload")
         print("/retry [message_id]: re-generate a message")
+        print("/btw [message]: ask a question without adding to context")
         print("/new : starts a new chat")
         print("/exit : unload all models and exits the app")
         print("_"*window.columns)
     else:
         print(f"Unknown command:'{text[0]}'")
 
-def chat(body): #chat logic
+def chat(body, store=True): #chat logic
+    body["store"] = store
     global context
     answer = ""
     created = time.time()
